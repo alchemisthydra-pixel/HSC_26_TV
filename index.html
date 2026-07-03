@@ -3,417 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIFA-LIVE-TV</title>
+    <title>Site Under Maintenance</title>
     <style>
-        /* Base Reset & Variables */
-        :root {
-            /* Light Theme */
-            --bg-body: #f8fafc;
-            --bg-container: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --accent: #ffcc00;
-            --accent-hover: #ffaa00;
-            --accent-gradient: linear-gradient(135deg, #ffd700, #ff8c00, #ffcc00);
-            --card-bg: #f1f5f9;
-            --border: #e2e8f0;
-            --shadow: rgba(15, 23, 42, 0.08);
-            --live-bg: #ef4444;
-        }
-
-        [data-theme="dark"] {
-            /* Dark Theme - Premium Night Mode */
-            --bg-body: #0a0f1c;
-            --bg-container: #111827;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #ffcc00;
-            --accent-hover: #ffaa00;
-            --accent-gradient: linear-gradient(135deg, #ffd700, #ff8c00, #ffcc00);
-            --card-bg: #1e2937;
-            --border: #334155;
-            --shadow: rgba(0, 0, 0, 0.7);
-            --live-bg: #f87171;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
-            background-color: var(--bg-body);
-            color: var(--text-primary);
+            background-color: #0a0f1c;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
             padding: 20px;
         }
 
-        .tv-container {
-            width: 100%;
-            max-width: 1080px;
-            background-color: var(--bg-container);
-            border-radius: 24px;
-            padding: 36px 40px;
-            box-shadow: 0 30px 70px var(--shadow);
-            border: 1px solid var(--border);
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 28px;
-        }
-
-        .logo {
-            font-size: 32px;
+        .maintenance-text {
+            font-size: 3rem;
             font-weight: 800;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        .live-badge {
-            background-color: var(--live-bg);
-            color: white;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 9999px;
+            text-align: center;
+            color: #ffd700;
+            letter-spacing: -0.5px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.4),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                0 0 40px rgba(255, 140, 0, 0.2);
+            animation: pulse 2.5s ease-in-out infinite alternate;
         }
 
-        .theme-switcher {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--card-bg);
-            padding: 6px;
-            border-radius: 9999px;
-            border: 1px solid var(--border);
+        @keyframes pulse {
+            0% {
+                transform: scale(0.98);
+                opacity: 0.85;
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.4),
+                    0 0 20px rgba(255, 215, 0, 0.3),
+                    0 0 40px rgba(255, 140, 0, 0.2);
+            }
+            100% {
+                transform: scale(1.02);
+                opacity: 1;
+                text-shadow: 
+                    0 0 15px rgba(255, 215, 0, 0.7),
+                    0 0 30px rgba(255, 140, 0, 0.5),
+                    0 0 60px rgba(255, 69, 0, 0.3);
+            }
         }
 
-        .theme-option {
-            padding: 7px 16px;
-            border-radius: 9999px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .theme-option.active {
-            background: var(--accent);
-            color: white;
-            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
-        }
-
-        .video-wrapper {
-            width: 100%;
-            background-color: #000;
-            border-radius: 18px;
-            overflow: hidden;
-            aspect-ratio: 16 / 9;
-            margin-bottom: 32px;
-            border: 3px solid var(--border);
-            box-shadow: 0 20px 45px var(--shadow);
-            position: relative;
-        }
-
-        .video-wrapper::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.3));
-            pointer-events: none;
-            opacity: 0.6;
-        }
-
-        video { width: 100%; height: 100%; display: block; }
-
-        .section-title {
-            font-size: 19px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 3px solid var(--border);
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 0.5px;
-        }
-
-        .search-bar {
-            width: 100%;
-            max-width: 420px;
-            margin: 0 auto 28px;
-            padding: 14px 20px;
-            border-radius: 9999px;
-            border: 2px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-primary);
-            font-size: 15px;
-            box-shadow: 0 4px 15px var(--shadow);
-        }
-
-        .search-bar:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.2);
-        }
-
-        .channel-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-            gap: 22px;
-            margin-bottom: 40px;
-        }
-
-        .channel-btn {
-            position: relative;
-            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 50%, #ffcc00 100%);
-            color: #0f172a;
-            font-weight: 700;
-            font-size: 15.5px;
-            padding: 26px 18px;
-            border-radius: 16px;
-            border: 3px solid #ffffff;
-            box-shadow: 
-                0 10px 25px rgba(255, 180, 0, 0.65),
-                inset 0 3px 6px rgba(255,255,255,0.85),
-                inset 0 -5px 8px rgba(0,0,0,0.25);
-            cursor: pointer;
-            overflow: hidden;
-            text-align: center;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 110px;
-        }
-
-        .channel-btn::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 40%;
-            height: 200%;
-            background: linear-gradient(
-                120deg,
-                transparent,
-                rgba(255,255,255,0.95),
-                transparent
-            );
-            transform: skewX(-25deg);
-            animation: shine 2.5s linear infinite;
-            opacity: 0.75;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-120%) skewX(-25deg); }
-            100% { transform: translateX(350%) skewX(-25deg); }
-        }
-
-        .channel-btn:hover {
-            transform: translateY(-6px) scale(1.04);
-            box-shadow: 
-                0 15px 35px rgba(255, 140, 0, 0.7),
-                inset 0 2px 4px rgba(255,255,255,0.9);
-        }
-
-        .channel-btn.active {
-            background: linear-gradient(135deg, #ffdd00 0%, #ff9900 50%, #ffcc00 100%);
-            box-shadow: 
-                0 0 35px rgba(255, 200, 0, 0.9),
-                0 8px 20px rgba(255, 140, 0, 0.8),
-                inset 0 2px 6px rgba(255,255,255,0.9);
-            border-color: #ffffff;
-        }
-
-        /* Smoother Football Animation */
-        .football-animation {
-            position: absolute;
-            font-size: 32px;
-            opacity: 0;
-            pointer-events: none;
-            animation: footballKick 0.65s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-            z-index: 10;
-            will-change: transform, opacity;
-        }
-
-        @keyframes footballKick {
-            0% { transform: scale(0.6) rotate(0deg) translateY(0); opacity: 1; }
-            25% { transform: scale(1.15) rotate(120deg) translateY(-15px); }
-            50% { transform: scale(1.05) rotate(280deg) translateY(-45px); }
-            75% { transform: scale(0.85) rotate(450deg) translateY(-65px); }
-            100% { transform: scale(0.5) rotate(720deg) translateY(-95px); opacity: 0; }
-        }
-
-        .glow-pulse {
-            animation: glowPulse 0.6s ease-out;
-        }
-
-        @keyframes glowPulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.9); }
-            70% { box-shadow: 0 0 0 30px rgba(255, 200, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 200, 0, 0); }
-        }
-
-        .notice-box {
-            background: rgba(239, 68, 68, 0.06);
-            border: 1px solid rgba(239, 68, 68, 0.25);
-            border-radius: 14px;
-            padding: 20px;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 13.5px;
-            line-height: 1.7;
-            max-width: 680px;
-            margin: 40px auto 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        @media (max-width: 600px) {
+            .maintenance-text {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
-<body data-theme="dark">
-    <div class="tv-container">
-        <div class="header">
-            <div class="header-left">
-                <span class="logo">FIFA_LIVE_TV</span>
-                <span class="live-badge">LIVE</span>
-            </div>
-            
-            <div class="theme-switcher">
-                <div class="theme-option" data-theme-mode="light">☀️ Light</div>
-                <div class="theme-option active" data-theme-mode="dark">🌙 Dark</div>
-                <div class="theme-option" data-theme-mode="auto">⏱ Auto</div>
-            </div>
-        </div>
+<body>
 
-        <div class="video-wrapper">
-            <video id="main-player" controls autoplay muted>
-                <source id="video-source" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-            </video>
-        </div>
+    <h1 class="maintenance-text">Site is undergoing maintenance</h1>
 
-        <h3 class="section-title">চ্যানেল সমূহ</h3>
-        
-        <!-- Search -->
-        <input type="text" id="channel-search" class="search-bar" placeholder="🔍 Search channels... (e.g. Toffee, Extreme)" autocomplete="off">
-        
-        <div class="channel-grid" id="channel-grid"></div>
-
-        <div class="notice-box">
-            This TV channel is exclusively for BD FIFA members. Please do not share this stream or website outside the community. Thank you for your cooperation.
-        </div>
-    </div>
-
-    <script>
-        // Theme Management
-        const body = document.body;
-        const themeOptions = document.querySelectorAll('.theme-option');
-
-        function setTheme(mode) {
-            if (mode === 'auto') {
-                const hour = new Date().getHours();
-                body.setAttribute('data-theme', hour >= 6 && hour < 20 ? 'light' : 'dark');
-            } else {
-                body.setAttribute('data-theme', mode);
-            }
-            themeOptions.forEach(opt => {
-                opt.classList.toggle('active', opt.getAttribute('data-theme-mode') === mode);
-            });
-        }
-
-        themeOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                const mode = option.getAttribute('data-theme-mode');
-                setTheme(mode);
-                localStorage.setItem('hscThemeMode', mode);
-            });
-        });
-
-        function initTheme() {
-            const saved = localStorage.getItem('hscThemeMode') || 'auto';
-            setTheme(saved);
-        }
-
-        // Enhanced Channel Data
-        const channels = [
-            { name: "Toffee Server 1", src: "https://bdixtv.serverbd247.com/live/t-sports-new-01/?fbclid=IwY2xjawSuRCNleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR70RDrrKQBFlzUxWeHKKVjOnlSfIXEJIrW0zXjrRY985gLOYshhZDLRChMD1g_aem_XkI3QSLzd3cM7XgOf-BXCQ", live: true },
-            { name: "Extreme 1 (4K)", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", live: true },
-            { name: "Fox One 1 (Alt)", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", live: false },
-            { name: "WC TV", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", live: true },
-            { name: "W Sports", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4", live: true },
-            { name: "beIN XTRA", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4", live: true },
-            { name: "Sky Sports 1", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", live: true },
-            { name: "FIFA Official", src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", live: true }
-        ];
-
-        const grid = document.getElementById('channel-grid');
-        const player = document.getElementById('main-player');
-        const videoSource = document.getElementById('video-source');
-        const searchInput = document.getElementById('channel-search');
-
-        function createChannelButton(ch, index) {
-            const btn = document.createElement('button');
-            btn.className = `channel-btn ${index === 0 ? 'active' : ''}`;
-            btn.innerHTML = `
-                ${ch.name}
-                ${ch.live ? '<span style="position:absolute; top:8px; right:8px; background:#ef4444; color:white; font-size:10px; padding:1px 6px; border-radius:999px; font-weight:700;">LIVE</span>' : ''}
-            `;
-            btn.dataset.video = ch.src;
-            btn.dataset.name = ch.name.toLowerCase();
-
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('active', 'glow-pulse'));
-                this.classList.add('active', 'glow-pulse');
-
-                const football = document.createElement('div');
-                football.className = 'football-animation';
-                football.textContent = '⚽';
-                football.style.left = `${Math.random() * 55 + 22}%`;
-                football.style.top = '35%';
-                this.appendChild(football);
-                setTimeout(() => football.remove(), 700);
-
-                videoSource.src = this.dataset.video;
-                player.load();
-                player.play().catch(e => console.log('Playback error:', e));
-            });
-
-            return btn;
-        }
-
-        function renderChannels(filteredChannels) {
-            grid.innerHTML = '';
-            filteredChannels.forEach((ch, index) => {
-                const btn = createChannelButton(ch, index);
-                grid.appendChild(btn);
-            });
-        }
-
-        // Search functionality
-        searchInput.addEventListener('input', () => {
-            const term = searchInput.value.toLowerCase().trim();
-            const filtered = channels.filter(ch => ch.name.toLowerCase().includes(term));
-            renderChannels(filtered.length ? filtered : channels);
-        });
-
-        // Initial render
-        renderChannels(channels);
-
-        window.onload = initTheme;
-    </script>
 </body>
 </html>
